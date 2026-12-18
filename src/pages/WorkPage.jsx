@@ -1,5 +1,6 @@
 import ProjectLink from "../components/ProjectLink";
 import ProjectShot from "../components/ProjectShot";
+import TiltCard from "../components/TiltCard";
 import { projects } from "../data/projects";
 import "./WorkPage.css";
 
@@ -16,41 +17,49 @@ const WorkPage = () => {
         </div>
 
         <div className="workpage-grid">
-          {filtered.map((project, i) => (
-            <ProjectLink
-              project={project}
-              key={project.id}
-              className="workpage-card"
-              style={{ "--reveal-delay": `${i * 0.08}s` }}
-            >
-              <div className="workpage-card-frame">
-                <div className="workpage-card-browserbar">
-                  <span className="workpage-dot" />
-                  <span className="workpage-dot" />
-                  <span className="workpage-dot" />
-                  <span className="workpage-card-url">{project.url}</span>
-                </div>
-                <div className="workpage-card-shot-wrap">
-                  <ProjectShot project={project} className="workpage-card-shot" />
-                </div>
-              </div>
-
-              <div className="workpage-card-body">
-                <div className="workpage-card-head">
-                  <h3>{project.title}</h3>
-                  <span className="workpage-badge">{project.kind === "live" ? "Live" : "Case Study"}</span>
-                </div>
-                <p className="workpage-card-cat">{project.category}</p>
-                <p className="workpage-card-desc">{project.desc}</p>
-                <div className="workpage-card-foot">
-                  <div className="workpage-card-tags">
-                    {project.tags.map((t) => <span key={t}>{t}</span>)}
+          {filtered.map((project, i) =>
+            project.tilt ? (
+              <TiltCard
+                project={project}
+                key={project.id}
+                style={{ "--reveal-delay": `${i * 0.08}s` }}
+              />
+            ) : (
+              <ProjectLink
+                project={project}
+                key={project.id}
+                className="workpage-card"
+                style={{ "--reveal-delay": `${i * 0.08}s` }}
+              >
+                <div className="workpage-card-frame">
+                  <div className="workpage-card-browserbar">
+                    <span className="workpage-dot" />
+                    <span className="workpage-dot" />
+                    <span className="workpage-dot" />
+                    <span className="workpage-card-url">{project.url}</span>
                   </div>
-                  <span className="workpage-card-cta">View ↗</span>
+                  <div className="workpage-card-shot-wrap">
+                    <ProjectShot project={project} className="workpage-card-shot" />
+                  </div>
                 </div>
-              </div>
-            </ProjectLink>
-          ))}
+
+                <div className="workpage-card-body">
+                  <div className="workpage-card-head">
+                    <h3>{project.title}</h3>
+                    <span className="workpage-badge">{project.kind === "live" ? "Live" : "Case Study"}</span>
+                  </div>
+                  <p className="workpage-card-cat">{project.category}</p>
+                  <p className="workpage-card-desc">{project.desc}</p>
+                  <div className="workpage-card-foot">
+                    <div className="workpage-card-tags">
+                      {project.tags.map((t) => <span key={t}>{t}</span>)}
+                    </div>
+                    <span className="workpage-card-cta">View ↗</span>
+                  </div>
+                </div>
+              </ProjectLink>
+            )
+          )}
         </div>
       </div>
     </main>

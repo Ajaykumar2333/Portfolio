@@ -1,0 +1,196 @@
+/* Outer "scene" holds the perspective and never rotates, so the hover area stays steady. */
+.tilt-scene {
+    perspective: 900px;
+    opacity: 0;
+    animation: tiltIn 0.6s var(--ease) both;
+    animation-delay: var(--reveal-delay, 0s);
+}
+
+@keyframes tiltIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.tilt-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    /* glass: soft light that follows the cursor + faint white wash over the dark surface */
+    background:
+        radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, var(--glow, 0)), transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 10px 30px rgba(0, 0, 0, 0.35);
+    transform-style: preserve-3d; /* no overflow:hidden here, it would flatten the 3D */
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+    will-change: transform;
+}
+
+.tilt-scene.is-active .tilt-card {
+    --glow: 0.14;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1.03);
+    transition: transform 0.12s linear, box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+    border-color: rgba(217, 164, 65, 0.55);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 34px 60px rgba(0, 0, 0, 0.55),
+        0 0 46px var(--accent-soft);
+}
+
+.tilt-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Screenshot floats in front of the card */
+.tilt-shot {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transform: translateZ(36px);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.tilt-scene.is-active .tilt-shot {
+    transform: translateZ(60px);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* shine that moves across the screenshot */
+.tilt-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+}
+
+.tilt-scene.is-active .tilt-shot::after {
+    opacity: 1;
+}
+
+.tilt-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+}
+
+.tilt-bar span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+}
+
+.tilt-bar em {
+    margin-left: 8px;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+}
+
+.tilt-shot-wrap {
+    aspect-ratio: 4 / 2.6;
+    overflow: hidden;
+}
+
+.tilt-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+/* Text sits slightly forward too */
+.tilt-body {
+    padding: 18px 10px 10px;
+    transform: translateZ(22px);
+}
+
+.tilt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.tilt-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tilt-badge {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.tilt-cat {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+}
+
+.tilt-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 16px;
+}
+
+.tilt-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tilt-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tilt-tags span {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+
+.tilt-cta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tilt-card,
+    .tilt-shot {
+        transition: none;
+    }
+}

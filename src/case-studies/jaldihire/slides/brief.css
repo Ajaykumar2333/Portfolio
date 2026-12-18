@@ -1,0 +1,11 @@
+/* Styles for the brief slide only. Imported by S09Brief.jsx. */
+.jhd-brief{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center;width:100%}
+.jhd-asks{list-style:none;padding:0;margin:28px 0 0}
+.jhd-asks li{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-top:1px solid var(--jhd-line);font-family:var(--font-display,"Sora",sans-serif);font-size:clamp(1.2rem,2.2vw,1.8rem);letter-spacing:-.02em;line-height:1.25}
+.jhd-asks li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--jhd-gold);transform:translateY(-2px)}
+.jhd-stood h3{font-family:var(--font-display,"Sora",sans-serif);font-size:1.1rem;font-weight:600;color:var(--jhd-gold);margin:0 0 10px}
+.jhd-stood p{color:var(--jhd-mut);line-height:1.5;margin:0}
+.jhd-chain{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:26px}
+.jhd-chain li{position:relative;padding:14px 18px;border:1px solid var(--jhd-line);border-radius:10px;background:rgba(255,255,255,.03)}
+.jhd-chain li+li::before{content:"↓";position:absolute;left:22px;top:-23px;color:var(--jhd-gold)}
+@media (max-width:760px){.jhd-brief{grid-template-columns:1fr;gap:32px}}

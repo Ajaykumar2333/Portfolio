@@ -8,6 +8,8 @@ import JaldihireDetail from "./pages/JaldihireDetail";
 import VoydDetail from "./pages/VoydDetail";
 import BigLeapDetail from "./pages/BigLeapDetail";
 import PropertyInspectionDetail from "./pages/PropertyInspectionDetail";
+import JaldihireDeck from "./case-studies/jaldihire";
+import JaldihireAppDetail from "./pages/JaldihireAppDetail";
 
 function App() {
   return (
@@ -21,6 +23,11 @@ function App() {
         <Route path="/voyd" element={<VoydDetail />} />
         <Route path="/bigleap" element={<BigLeapDetail />} />
         <Route path="/property-inspection" element={<PropertyInspectionDetail />} />
+        {/* While the case study is being written, /jaldihire-app shows "Coming soon".
+            The finished slide deck is kept, untouched, at /jaldihire-app-deck.
+            When ready: point /jaldihire-app at <JaldihireDeck /> and delete the coming-soon route. */}
+        <Route path="/jaldihire-app" element={<JaldihireAppDetail />} />
+        <Route path="/jaldihire-app-deck" element={<JaldihireDeck />} />
       </Routes>
     </Router>
   );

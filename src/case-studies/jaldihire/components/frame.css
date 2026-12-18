@@ -1,0 +1,31 @@
+/* Cinema-style scene: full-bleed photo, a 1440x900 canvas, a 3D laptop, a small face. */
+.jhd-photo{position:absolute;inset:0;z-index:0;background:#1a1410 center/cover no-repeat}
+.jhd-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))}
+.jhd-s.on .jhd-photo{animation:jhd-kb 14s ease-out forwards}
+@keyframes jhd-kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+.jhd-canvas-wrap{position:absolute;inset:56px 0 40px;z-index:1;overflow:hidden}
+.jhd-canvas{position:absolute;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform-origin:center center}
+
+/* Laptop: the lid swings up and flattens when the slide opens */
+.jhd-mb{position:absolute;perspective:1800px}
+.jhd-mb-lid{position:relative;background:#0b0b0d;border-radius:20px 20px 6px 6px;padding:16px 16px 20px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a30;
+  transform-origin:50% 100%;transform:rotateX(72deg);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .35s,opacity .5s .35s}
+.jhd-s.on .jhd-mb-lid{transform:rotateX(0);opacity:1}
+.jhd-mb-cam{position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1f1f25}
+.jhd-mb-screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff;border-radius:4px}
+.jhd-mb-base{height:18px;margin:0 -4%;background:linear-gradient(#dcdee3,#9a9da6);border-radius:0 0 22px 22px;position:relative;box-shadow:0 22px 40px rgba(0,0,0,.45)}
+.jhd-mb-base i{position:absolute;left:50%;top:0;width:18%;height:6px;margin-left:-9%;background:#b9bcc4;border-radius:0 0 8px 8px}
+
+/* A tall screenshot that scrolls once inside the laptop screen */
+.jhd-sscroll{position:absolute;inset:0;overflow:hidden}
+.jhd-sscroll img{display:block;width:100%;height:auto}
+.jhd-s.on .jhd-sscroll img{animation:jhd-scroll var(--dur,11s) ease-in-out var(--del,2.6s) forwards}
+@keyframes jhd-scroll{from{transform:translateY(0)}to{transform:translateY(calc(var(--dist,0px) * -1))}}
+
+/* Small round face, bottom-left */
+.jhd-face{position:absolute;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:#2a2630;border:3px solid #fff;overflow:hidden;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.jhd-face img{width:100%;height:100%;object-fit:cover}
+.jhd-canvas .jhd-note{max-width:320px;font-size:26px;line-height:1.3;padding:12px 16px}
+
+@media (prefers-reduced-motion:reduce){.jhd-s.on .jhd-photo{animation:none}.jhd-mb-lid{transition:none;transform:none;opacity:1}.jhd-s.on .jhd-sscroll img{animation:none}}

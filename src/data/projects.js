@@ -70,4 +70,18 @@ export const projects = [{
         url: "allyted.com",
         kind: "live",
     },
+    {
+        id: "07",
+        title: "JaldiHire Web Application",
+        category: "SaaS Web App Redesign",
+        desc: "A recruitment platform web app, redesigned screen by screen with simpler forms and clearer flows.",
+        tags: ["Web App", "UX Redesign"],
+        path: "/jaldihire-app",
+        image: "/jaldihire-app/cover.png", // save the cover screenshot here (public/jaldihire-app/cover.png)
+        url: "Case Study",
+        kind: "case-study",
+        badge: "Coming Soon",
+        cta: "Coming soon", // card button text; remove this line when the case study goes live
+        tilt: true, // uses the 3D glass TiltCard
+    },
 ];
